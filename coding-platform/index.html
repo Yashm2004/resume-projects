@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Coding Practice</h1>
+
+<ul id="problems"></ul>
+
+<script>
+let problems=[
+"Two Sum",
+"Binary Search",
+"Merge Intervals",
+"Dijkstra Shortest Path"
+];
+
+let ul=document.getElementById("problems");
+
+problems.forEach(p=>{
+let li=document.createElement("li");
+li.innerText=p;
+ul.appendChild(li);
+});
+</script>
+</body>
+</html>

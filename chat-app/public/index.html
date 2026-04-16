@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Chat App</h2>
+<input id="msg"><button onclick="send()">Send</button>
+<ul id="chat"></ul>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io();
+function send(){
+let msg=document.getElementById("msg").value;
+socket.emit("message",msg);
+}
+
+socket.on("message",(msg)=>{
+let li=document.createElement("li");
+li.innerText=msg;
+document.getElementById("chat").appendChild(li);
+});
+</script>
+</body>
+</html>
